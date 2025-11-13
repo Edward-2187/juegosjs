@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego del Número Secreto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(foto/secretos.avif);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .contenedor {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>🎯 Adivina el Número Secreto</h1>
+    <p>El número está entre <strong>1 y 10</strong></p>
+    <input type="number" id="inputNumero" placeholder="Tu intento..." min="1" max="10">
+    <button onclick="comprobarIntento()">Intentar</button>
+    <p id="mensaje"></p>
+  </div>
+
+  <script>
+    // === Variables globales ===
+    let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+    let intentos = 0;
+    const intentosMaximos = 5;
+
+    // === Función principal ===
+    function comprobarIntento() {
+      const input = document.getElementById('inputNumero');
+      const mensaje = document.getElementById('mensaje');
+      const intento = parseInt(input.value);
+
+      // Validación de input
+      if (isNaN(intento) || intento < 1 || intento > 10) {
+        mensaje.textContent = "⚠️ Ingresa un número válido entre 1 y 10.";
+        return;
+      }
+
+      intentos++;
+
+      // Condicionales para comprobar el número
+      if (intento === numeroSecreto) {
+        mensaje.textContent = `🎉 ¡Adivinaste! El número era ${numeroSecreto}. Lo lograste en ${intentos} intento(s).`;
+        desactivarJuego();
+      } else if (intento < numeroSecreto) {
+        mensaje.textContent = "🔼 El número secreto es mayor.";
+      } else {
+        mensaje.textContent = "🔽 El número secreto es menor.";
+      }
+
+      // Control de intentos
+      if (intentos >= intentosMaximos && intento !== numeroSecreto) {
+        mensaje.textContent = `❌ Se acabaron los intentos. El número era ${numeroSecreto}.`;
+        desactivarJuego();
+      }
+
+      input.value = ""; // limpiar campo
+      input.focus();
+    }
+
+    // === Función para desactivar el juego ===
+    function desactivarJuego() {
+      document.getElementById('inputNumero').disabled = true;
+      const boton = document.querySelector('button');
+      boton.textContent = "Reiniciar";
+      boton.onclick = reiniciarJuego;
+    }
+
+    // === Función para reiniciar ===
+    function reiniciarJuego() {
+      numeroSecreto = Math.floor(Math.random() * 10) + 1;
+      intentos = 0;
+      document.getElementById('inputNumero').disabled = false;
+      document.getElementById('inputNumero').value = "";
+      document.getElementById('mensaje').textContent = "";
+      const boton = document.querySelector('button');
+      boton.textContent = "Intentar";
+      boton.onclick = comprobarIntento;
+    }
+  </script>
+
+</body>
+</html>

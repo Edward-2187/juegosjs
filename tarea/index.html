@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Tareas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(foto/tarea2.jpg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .contenedor {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input-tarea {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #4caf50;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #43a047;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li.completada {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .acciones button {
+      margin-left: 5px;
+      background: #f44336;
+    }
+
+    .acciones button:hover {
+      background: #d32f2f;
+    }
+
+    .acciones .completar {
+      background: #2196f3;
+    }
+
+    .acciones .completar:hover {
+      background: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h2>📝 Lista de Tareas</h2>
+    <div class="input-tarea">
+      <input type="text" id="nuevaTarea" placeholder="Escribe una tarea..." />
+      <button id="btnAgregar">Agregar</button>
+    </div>
+    <ul id="listaTareas"></ul>
+  </div>
+
+  <script>
+    // Array para almacenar las tareas
+    let tareas = [];
+
+    const input = document.getElementById('nuevaTarea');
+    const btnAgregar = document.getElementById('btnAgregar');
+    const lista = document.getElementById('listaTareas');
+
+    // Función para agregar una nueva tarea
+    function agregarTarea() {
+      const texto = input.value.trim();
+      if (texto === '') return alert('Por favor, escribe una tarea.');
+
+      // Agregar tarea al array
+      const tarea = { texto, completada: false };
+      tareas.push(tarea);
+
+      input.value = '';
+      renderizarTareas();
+    }
+
+    // Función para eliminar una tarea
+    function eliminarTarea(indice) {
+      tareas.splice(indice, 1);
+      renderizarTareas();
+    }
+
+    // Función para marcar una tarea como completada
+    function completarTarea(indice) {
+      tareas[indice].completada = !tareas[indice].completada;
+      renderizarTareas();
+    }
+
+    // Función para mostrar las tareas en pantalla
+    function renderizarTareas() {
+      lista.innerHTML = ''; // limpiar contenido
+
+      tareas.forEach((tarea, indice) => {
+        const li = document.createElement('li');
+        li.textContent = tarea.texto;
+
+        if (tarea.completada) li.classList.add('completada');
+
+        const divAcciones = document.createElement('div');
+        divAcciones.classList.add('acciones');
+
+        const btnCompletar = document.createElement('button');
+        btnCompletar.textContent = '✓';
+        btnCompletar.classList.add('completar');
+        btnCompletar.addEventListener('click', () => completarTarea(indice));
+
+        const btnEliminar = document.createElement('button');
+        btnEliminar.textContent = '✗';
+        btnEliminar.addEventListener('click', () => eliminarTarea(indice));
+
+        divAcciones.appendChild(btnCompletar);
+        divAcciones.appendChild(btnEliminar);
+
+        li.appendChild(divAcciones);
+        lista.appendChild(li);
+      });
+    }
+
+    // Eventos
+    btnAgregar.addEventListener('click', agregarTarea);
+    input.addEventListener('keypress', e => {
+      if (e.key === 'Enter') agregarTarea();
+    });
+  </script>
+</body>
+</html>
